@@ -19,6 +19,7 @@ use Fortifi\Webhooks\Payloads\Advertiser\Campaign\AdvertiserCampaignCreatedWHP;
 use Fortifi\Webhooks\Payloads\Chargeback\ChargebackActionWHP;
 use Fortifi\Webhooks\Payloads\Chargeback\ChargebackWHP;
 use Fortifi\Webhooks\Payloads\Contact\ContactPhoneWHP;
+use Fortifi\Webhooks\Payloads\Customer\CustomerAnonymizedWHP;
 use Fortifi\Webhooks\Payloads\Customer\CustomerCreatedWHP;
 use Fortifi\Webhooks\Payloads\Customer\CustomerDefaultEmailChangedWHP;
 use Fortifi\Webhooks\Payloads\Customer\CustomerEmailUnsubscribedWHP;
@@ -80,6 +81,7 @@ class Webhooks
       CustomerWHE::SUBJECT_ACCESS_REQUEST            => SubjectAccessRequestWHP::class,
       CustomerWHE::DEFAULT_EMAIL_UPDATED             => CustomerDefaultEmailChangedWHP::class,
       CustomerWHE::MIGRATED                          => CustomerMigratedWHP::class,
+      CustomerWHE::ANONYMIZED                        => CustomerAnonymizedWHP::class,
       ContactWHE::PHONE_SUBSCRIBED                   => ContactPhoneWHP::class,
       ContactWHE::PHONE_UNSUBSCRIBED                 => ContactPhoneWHP::class,
       InvoiceWHE::CREATED                            => InvoiceWHP::class,

@@ -3,6 +3,7 @@ namespace Fortifi\Tests\Webhooks;
 
 use Fortifi\Webhooks\Events\CustomerWHE;
 use Fortifi\Webhooks\Events\InvoiceWHE;
+use Fortifi\Webhooks\Payloads\Customer\CustomerAnonymizedWHP;
 use Fortifi\Webhooks\Payloads\Customer\CustomerCreatedWHP;
 use Fortifi\Webhooks\Payloads\Invoice\InvoiceWHP;
 use Fortifi\Webhooks\Webhooks;
@@ -36,6 +37,20 @@ class WebhooksTest extends TestCase
     $this->assertEquals(CustomerWHE::CREATED, $payload->getEventType());
     $this->assertEquals('test-uuid', $payload->getPayloadId());
     $this->assertEquals('test-rqid', $payload->getRequestId());
+  }
+
+  public function testGetPayloadCustomerAnonymized()
+  {
+    $json = json_encode([
+      'event' => CustomerWHE::ANONYMIZED,
+      'data'  => ['fid' => 'FID:CST:1', 'url' => 'https://example.fortifi.cloud/customers/FID:CST:1'],
+    ]);
+
+    $payload = Webhooks::getPayload($json);
+
+    $this->assertInstanceOf(CustomerAnonymizedWHP::class, $payload);
+    $this->assertEquals('FID:CST:1', $payload->fid);
+    $this->assertEquals('https://example.fortifi.cloud/customers/FID:CST:1', $payload->url);
   }
 
   public function testGetPayloadWithUnknownEvent()
