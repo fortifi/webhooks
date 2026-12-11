@@ -43,14 +43,21 @@ class WebhooksTest extends TestCase
   {
     $json = json_encode([
       'event' => CustomerWHE::ANONYMIZED,
-      'data'  => ['fid' => 'FID:CST:1', 'url' => 'https://example.fortifi.cloud/customers/FID:CST:1'],
+      'data'  => [
+        'fid'               => 'FID:CST:1',
+        'externalReference' => 'ext-1',
+        'accountType'       => 'business',
+        'accountStatus'     => 'closed',
+      ],
     ]);
 
     $payload = Webhooks::getPayload($json);
 
     $this->assertInstanceOf(CustomerAnonymizedWHP::class, $payload);
     $this->assertEquals('FID:CST:1', $payload->fid);
-    $this->assertEquals('https://example.fortifi.cloud/customers/FID:CST:1', $payload->url);
+    $this->assertEquals('ext-1', $payload->externalReference);
+    $this->assertEquals('business', $payload->accountType);
+    $this->assertEquals('closed', $payload->accountStatus);
   }
 
   public function testGetPayloadWithUnknownEvent()
